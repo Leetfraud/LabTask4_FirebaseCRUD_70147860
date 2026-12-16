@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="status_options">
+        <item>Applied</item>
+        <item>Interview</item>
+        <item>Offer</item>
+        <item>Rejected</item>
+    </string-array>
+</resources>

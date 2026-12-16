@@ -1,0 +1,20 @@
+# Lab 9: google-services.json carries project keys and must not be shared publicly.
+# The patterns below also catch browser-renamed copies such as
+# "google-services (2).json".
+google-services.json
+google-services*.json
+**/google-services*.json
+
+*.iml
+.gradle/
+
+# keep the Gradle wrapper in the repo - GitHub Actions needs it
+!gradle/wrapper/gradle-wrapper.jar
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties

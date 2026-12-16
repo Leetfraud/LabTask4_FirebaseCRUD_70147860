@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The Android SDK is already installed on GitHub's ubuntu runners
+      # (ANDROID_HOME is set), so no setup-android step is needed. Adding one
+      # causes a licence-prompt failure.
+
+      # google-services.json is kept out of the public repo by .gitignore and
+      # restored here from the repository secret GOOGLE_SERVICES_JSON.
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Missing secret GOOGLE_SERVICES_JSON."
+            echo "Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          echo "Restored app/google-services.json"
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UOL-InternshipTracker-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

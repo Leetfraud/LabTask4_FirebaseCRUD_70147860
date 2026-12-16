@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UOL Internship Tracker</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Sign in to keep track of your internship applications.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="remember_email">Remember my email</string>
+    <string name="log_in">Log in</string>
+    <string name="create_account">Create account</string>
+    <string name="account_created">Account created</string>
+
+    <!-- List -->
+    <string name="my_applications">My Applications</string>
+    <string name="no_applications">No applications yet</string>
+    <string name="add_application">Add Application</string>
+    <string name="logout">Logout</string>
+
+    <!-- Add / edit -->
+    <string name="edit_application">Edit Application</string>
+    <string name="hint_company">Company</string>
+    <string name="hint_role">Role</string>
+    <string name="label_status">Status</string>
+    <string name="hint_applied_on">Applied on</string>
+    <string name="hint_notes">Notes</string>
+    <string name="save">Save</string>
+    <string name="application_saved">Application saved</string>
+    <string name="application_updated">Application updated</string>
+
+    <!-- Delete -->
+    <string name="delete_title">Delete application</string>
+    <string name="delete_message">Delete the application to %1$s?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="application_deleted">Application deleted</string>
+    <string name="undo">UNDO</string>
+
+    <!-- Errors -->
+    <string name="error_email_required">Enter your email</string>
+    <string name="error_password_required">Enter your password</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_company_required">Enter the company</string>
+    <string name="error_role_required">Enter the role</string>
+    <string name="error_login_failed">Login failed: %1$s</string>
+    <string name="error_register_failed">Could not create the account: %1$s</string>
+    <string name="error_save_failed">Could not save: %1$s</string>
+    <string name="error_delete_failed">Could not delete: %1$s</string>
+    <string name="error_read_failed">Could not read your applications: %1$s</string>
+    <string name="error_not_found">That application no longer exists</string>
+    <string name="error_key_failed">Could not create an id for this application</string>
+</resources>
