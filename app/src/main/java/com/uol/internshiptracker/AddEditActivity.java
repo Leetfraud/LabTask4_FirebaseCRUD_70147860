@@ -94,10 +94,10 @@ public class AddEditActivity extends AppCompatActivity {
         applicationId = getIntent().getStringExtra(EXTRA_APP_ID);
 
         if (applicationId == null) {
-            toolbar.setTitle(R.string.add_application);
+            setTitle(R.string.add_application);
             etAppliedOn.setText(today());
         } else {
-            toolbar.setTitle(R.string.edit_application);
+            setTitle(R.string.edit_application);
             loadApplication();
         }
 
