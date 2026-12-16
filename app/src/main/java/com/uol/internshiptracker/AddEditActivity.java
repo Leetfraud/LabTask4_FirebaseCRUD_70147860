@@ -244,7 +244,14 @@ public class AddEditActivity extends AppCompatActivity {
                                 getString(R.string.error_save_failed, e.getMessage()),
                                 Toast.LENGTH_LONG).show());
     }
-
+        /** Today's date as yyyy-MM-dd, used as the default applied-on value. */
+    private String today() {
+        Calendar calendar = Calendar.getInstance();
+        return String.format(Locale.getDefault(), "%04d-%02d-%02d",
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH) + 1,
+                calendar.get(Calendar.DAY_OF_MONTH));
+    }
     private String textOf(TextInputEditText field) {
         return field.getText() == null ? "" : field.getText().toString().trim();
     }
